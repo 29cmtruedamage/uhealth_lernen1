@@ -18,8 +18,10 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $table ='users';
+    protected $primaryKey = 'user_id';
     protected $fillable = [
-        'name',
+        'username',
         'email',
         'password',
     ];
@@ -49,4 +51,10 @@ class User extends Authenticatable
             'two_factor_confirmed_at' => 'datetime',
         ];
     }
+
+    public function patients()
+    {
+        return $this->hasOne(Patient::class);
+    }
+
 }
